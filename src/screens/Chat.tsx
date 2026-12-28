@@ -108,7 +108,7 @@ export function Chat({ match, onSend, onBack, isPrem, currentUid }: any) {
           {photos.slice(0, 3).map((url, i) => {
             const blur = getPhotoBlur(i, mc, isPrem);
             const unlocked = isPhotoUnlocked(i, mc, isPrem);
-            const thresholds = isPrem ? [0, 20, 40] : [20, 40, 60];
+            const thresholds = isPrem ? [20, 40, 60] : [50, 70, 90];
             return (
               <motion.div key={i} whileTap={unlocked ? { scale: 0.97 } : {}} onClick={() => unlocked && setSelectedPhoto(url)}
                 style={{ flex: 1, aspectRatio: "3/4", borderRadius: 12, overflow: "hidden", position: "relative", cursor: unlocked ? "pointer" : "default", border: `1px solid ${unlocked ? T.acL : T.bd}` }}>

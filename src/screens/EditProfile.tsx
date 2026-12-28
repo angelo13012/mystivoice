@@ -49,8 +49,8 @@ export function EditProfile({ user, onSave, onBack, onUploadPhoto, onDeletePhoto
     setSaving(false);
   };
 
-  const photoThresholds = ["Débloquée à 20 messages", "Débloquée à 40 messages", "Débloquée à 60 messages"];
-  const photoThresholdsPrem = ["Visible dès le match ✨", "Débloquée à 20 messages", "Débloquée à 40 messages"];
+  const photoThresholds = ["Débloquée à 50 messages", "Débloquée à 70 messages", "Débloquée à 90 messages"];
+  const photoThresholdsPrem = ["Débloquée à 20 messages", "Débloquée à 40 messages", "Débloquée à 60 messages"];
 
   return (
     <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }}

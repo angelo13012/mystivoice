@@ -68,7 +68,7 @@ export function Profile({ user, onPrem, onLogout, onEdit, onWhoLiked, likedCount
           </div>
           <Btn variant={user.isPremium ? "ghost" : "gold"} size="sm" onClick={onPrem}>{user.isPremium ? "Actif ✓" : "S'abonner"}</Btn>
         </div>
-        {["1ère photo visible dès le match", "Défloutage 2× plus rapide", "Voir qui vous a liké", "Filtres avancés"].map(f => (
+        {["1ère photo nette à 20 messages", "Défloutage progressif accéléré", "Voir qui vous a liké", "Filtres avancés"].map(f => (
           <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
             <Check size={14} color={T.emerald} />
             <span style={{ fontSize: 13, color: T.txM }}>{f}</span>
