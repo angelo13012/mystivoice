@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { AudioLines, ArrowLeft, ArrowRight, Check, ChevronRight, Crown, Heart, Lock, MapPin, MessageCircle, Mic, Play, Pause, ShieldCheck, Sparkles, X, RotateCcw } from "lucide-react";
+import { AudioLines, ArrowLeft, ArrowRight, Check, ChevronRight, Crown, Heart, Lock, MapPin, MessageCircle, Mic, Phone, Play, Pause, ShieldCheck, Sparkles, X, RotateCcw } from "lucide-react";
 import { VoiceRecorder } from "../components/ui/VoiceRecorder";
 import type { VoiceRecording } from "../components/ui/VoiceRecorder";
 import { useVoicePlayback } from "../hooks/useVoicePlayback";
 import { demoProfiles, audioSrc, revealProgress, photoSrc, threshold } from "./voiceDemoData";
 import type { DemoMatch, DemoProfile } from "./voiceDemoData";
 import "./VoiceDemo.css";
+import { MysteryDate } from "./MysteryDate";
 
 type View = "discover" | "voice" | "matches" | "premium";
 const nav = [{id:"discover",label:"Découvrir",Icon:Sparkles},{id:"voice",label:"Ma voix",Icon:Mic},{id:"matches",label:"Matchs",Icon:MessageCircle},{id:"premium",label:"Premium",Icon:Crown}] as const;
@@ -26,6 +27,7 @@ export default function VoiceDemo() {
   const [activeId,setActiveId] = useState<DemoProfile["id"] | null>(null);
   const [premium,setPremium] = useState(false);
   const [toast,setToast] = useState("");
+  const [dateProfile,setDateProfile] = useState<DemoProfile | null>(null);
   const profile = demoProfiles[index];
   const match=matches.find(m=>m.id===activeId) || matches[0];
   const matchProfile=match ? demoProfiles.find(p=>p.id===match.id) : undefined;
@@ -43,15 +45,22 @@ export default function VoiceDemo() {
     setIndex(i=>Math.min(i+1,demoProfiles.length));
   };
   const updateMatch=(fn:(m:DemoMatch)=>DemoMatch)=>{if(match)setMatches(prev=>prev.map(m=>m.id===match.id?fn(m):m));};
+  const openDate=(p:DemoProfile)=>{
+    stop();
+    setMatches(prev=>prev.some(m=>m.id===p.id)?prev:[...prev,{id:p.id,count:0,consent:true}]);
+    setActiveId(p.id);setView("matches");setDateProfile(p);window.scrollTo({top:0});
+  };
+  if(dateProfile) return <MysteryDate profile={dateProfile} onClose={()=>{setDateProfile(null);setView("matches");setToast("");window.scrollTo({top:0});}}/>;
   return <main className="mv-root">
     <div className="mv-shell">
-      <header className="mv-top"><div className="mv-brand"><span className="mv-logo"><AudioLines size={25}/></span><div><strong>meetvoice<span>.</span></strong><small>La voix avant le visage</small></div></div><span className="mv-test"><span/> APERÇU 03</span></header>
+      <header className="mv-top"><div className="mv-brand"><span className="mv-logo"><AudioLines size={25}/></span><div><strong>meetvoice<span>.</span></strong><small>La voix avant le visage</small></div></div><span className="mv-test"><span/> APERÇU 04</span></header>
       <AnimatePresence mode="wait">
         <motion.section key={view} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:-8}} transition={{duration:.18}} className="mv-page">
           {view==="discover" && <>
             <div className="mv-kicker"><span className="mv-dot"/> BIENVENUE DANS UNE AUTRE FAÇON DE RENCONTRER</div>
             <h1>Écoute.<br/><em>Ressens.</em> Rencontre.</h1>
             <p className="mv-intro">Oublie les apparences, le temps d’une voix.</p>
+            <button className="mv-date-promo" onClick={()=>openDate(profile||demoProfiles[0])}><span><Phone size={22}/></span><span><strong>Rendez-vous mystère</strong><small>Trois minutes à deux · Simuler un appel fictif</small></span><ChevronRight size={20}/></button>
             <div className="mv-deck-meta"><span>{profile ? `Profil ${index+1} sur ${demoProfiles.length}`:"Démo terminée"}</span><div className="mv-deck-dots">{demoProfiles.map((p,i)=><i key={p.id} className={index===i?"active":index>i?"done":""}/>)}</div></div>
             <AnimatePresence mode="wait">
               {profile ? <motion.div key={profile.id} className="mv-card mv-discovery" drag="x" dragConstraints={{left:0,right:0}} dragElastic={.82}
@@ -93,6 +102,7 @@ export default function VoiceDemo() {
                 {progress.revealed&&<span className="mv-revealed"><Check size={15}/> Photo révélée avec accord</span>}
               </div>
               <h2>{matchProfile.name}, {matchProfile.age} ans <span className="mv-match-heart">♥</span></h2>
+              <button className="mv-date-promo" onClick={()=>openDate(matchProfile)}><span><Phone size={22}/></span><span><strong>Rendez-vous mystère</strong><small>3 min de voix, sans dévoiler la photo</small></span><ChevronRight size={20}/></button>
               <div className="mv-progress-label"><span>{progress.revealed?"Première photo débloquée":"Défloutage progressif"}</span><b>{Math.min(progress.total,match.count)}/{progress.total} messages · {progress.pct}%</b></div>
               <div className="mv-progress"><i style={{width:`${progress.pct}%`}}/></div>
               {!premium&&<button className="mv-primary mv-gold" onClick={()=>switchView("premium")}><Crown size={19}/> Révèle plus vite avec Premium</button>}
