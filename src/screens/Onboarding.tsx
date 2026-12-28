@@ -1,11 +1,12 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mic, MicOff, ArrowLeft, ChevronRight, Check, MapPin } from "lucide-react";
+import { ArrowLeft, ChevronRight, Check, MapPin } from "lucide-react";
 import { T, PASSIONS, INTENTIONS } from "../tokens";
 import { Btn } from "../components/ui/Btn";
 import { Inp } from "../components/ui/Inp";
 import { Glass } from "../components/ui/Glass";
-import { VoiceWave } from "../components/ui/VoiceWave";
+import { VoiceRecorder } from "../components/ui/VoiceRecorder";
+import type { VoiceRecording } from "../components/ui/VoiceRecorder";
 
 export function Onboarding({ userData, onDone }: any) {
   const [step, setStep] = useState(0);
@@ -15,15 +16,9 @@ export function Onboarding({ userData, onDone }: any) {
   const [city, setCity] = useState("");
   const [radius, setRadius] = useState(30);
   const [bio, setBio] = useState("");
-  const [rec, setRec] = useState(false);
-  const [recDone, setRecDone] = useState(false);
-  const [rt, setRt] = useState(0);
-  const tm = useRef<any>(null);
-
-  const togRec = () => {
-    if (rec) { setRec(false); setRecDone(true); clearInterval(tm.current); }
-    else { setRec(true); setRt(0); tm.current = setInterval(() => setRt((t: number) => { if (t >= 30) { setRec(false); setRecDone(true); clearInterval(tm.current); return 30; } return t + 1; }), 1000); }
-  };
+  const [voice, setVoice] = useState<VoiceRecording | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
 
   const togP = (p: string) => passions.includes(p) ? setPassions(passions.filter(x => x !== p)) : passions.length < 5 && setPassions([...passions, p]);
 
@@ -143,19 +138,13 @@ export function Onboarding({ userData, onDone }: any) {
     // 6. VOIX
     {
       title: "Votre voix mystère",
-      sub: "Enregistrez un message de présentation",
-      ok: true,
+      sub: "Enregistrez puis réécoutez votre présentation",
+      ok: !!voice,
       body: (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24, marginTop: 32 }}>
-          <Glass style={{ padding: 24, width: "100%", textAlign: "center" }}>
-            <p style={{ fontSize: 14, color: T.txM, marginBottom: 20, lineHeight: 1.6 }}>🎤 Présentez-vous en quelques mots : votre prénom, vos passions, ce que vous recherchez...</p>
-            <VoiceWave playing={rec} color={rec ? T.rose : T.ac} />
-            <motion.button whileTap={{ scale: 0.92 }} onClick={togRec}
-              style={{ width: 88, height: 88, borderRadius: "50%", border: "none", background: rec ? `linear-gradient(135deg,${T.rose},#DC2626)` : `linear-gradient(135deg,${T.ac},${T.acD})`, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", margin: "20px auto 0", boxShadow: rec ? "0 4px 30px rgba(244,63,94,0.3)" : `0 4px 30px ${T.acGlow}` }}>
-              {rec ? <MicOff size={36} color="#fff" /> : <Mic size={36} color="#fff" />}
-            </motion.button>
-            <p style={{ fontSize: 13, color: T.txD, marginTop: 12 }}>{rec ? `Enregistrement... ${rt}s / 30s` : recDone ? "✅ Voix enregistrée !" : "Appuyez pour enregistrer"}</p>
-          </Glass>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 24 }}>
+          <VoiceRecorder value={voice} onChange={setVoice} disabled={saving} />
+          <p style={{ color: T.txM, fontSize: 12, textAlign: "center" }}>Votre présentation est partagée avec les personnes qui découvrent votre profil. Vous pouvez la réécouter avant de continuer.</p>
+          {saveError && <p role="alert" style={{ color: "#FDA4AF", fontSize: 13 }}>{saveError}</p>}
         </div>
       ),
     },
@@ -182,20 +171,18 @@ export function Onboarding({ userData, onDone }: any) {
       </div>
 
       <div style={{ display: "flex", gap: 12, marginTop: 24 }}>
-        {step > 0 && <Btn variant="ghost" size="md" onClick={() => setStep(step - 1)} style={{ flex: 1 }}><ArrowLeft size={18} /> Retour</Btn>}
-        <Btn size="md" disabled={!c.ok} onClick={() => {
-          if (step < steps.length - 1) setStep(step + 1);
-          else onDone({
-            ...userData,
-            gender,
-            intention,
-            passions,
-            city,
-            radius,
-            bio: bio || `Salut, je suis ${userData.firstName} !`,
-          });
+        {step > 0 && <Btn variant="ghost" size="md" disabled={saving} onClick={() => setStep(step - 1)} style={{ flex: 1 }}><ArrowLeft size={18} /> Retour</Btn>}
+        <Btn size="md" disabled={!c.ok || saving} onClick={async () => {
+          if (step < steps.length - 1) { setStep(step + 1); return; }
+          if (!voice) return;
+          setSaving(true); setSaveError("");
+          try {
+            await onDone({ ...userData, gender, intention, passions, city, radius, bio: bio || `Salut, je suis ${userData.firstName} !` }, voice);
+          } catch {
+            setSaveError("Impossible d’enregistrer le profil. Réessayez sans quitter cet écran.");
+          } finally { setSaving(false); }
         }} style={{ flex: 1 }}>
-          {step === steps.length - 1 ? "Découvrir" : "Suivant"} <ChevronRight size={18} />
+          {saving ? "Enregistrement…" : step === steps.length - 1 ? "Découvrir" : "Suivant"} <ChevronRight size={18} />
         </Btn>
       </div>
     </motion.div>

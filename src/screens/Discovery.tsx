@@ -5,6 +5,7 @@ import { T, INTENTIONS } from "../tokens";
 import { Glass } from "../components/ui/Glass";
 import { VoiceWave } from "../components/ui/VoiceWave";
 import { getProfilesToDiscover } from "../services/matchingService";
+import { useVoicePlayback } from "../hooks/useVoicePlayback";
 
 const GENDER_OPTIONS = [
   { v: "tous", l: "Tout le monde" },
@@ -17,7 +18,8 @@ export function Discovery({ currentUid, onLike, onPass }: any) {
   const [allProfiles, setAllProfiles] = useState<any[]>([]);
   const [profiles, setProfiles] = useState<any[]>([]);
   const [idx, setIdx] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const voice = useVoicePlayback(profiles[idx]?.voiceUrl);
+  const { playing } = voice;
   const [dir, setDir] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showFilters, setShowFilters] = useState(false);
@@ -50,7 +52,7 @@ export function Discovery({ currentUid, onLike, onPass }: any) {
 
   const act = (a: string) => {
     setDir(a === "like" ? "right" : "left");
-    setPlaying(false);
+    voice.stop();
     setTimeout(() => {
       if (a === "like") onLike(profiles[idx]);
       else onPass(profiles[idx]);
@@ -196,13 +198,15 @@ export function Discovery({ currentUid, onLike, onPass }: any) {
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 16, justifyContent: "center" }}>
                 {(p.passions || []).map((x: string) => <span key={x} style={{ padding: "6px 14px", borderRadius: 50, background: "rgba(139,92,246,0.1)", color: T.acL, fontSize: 12, fontWeight: 600, border: "1px solid rgba(139,92,246,0.15)" }}>{x}</span>)}
               </div>
+              <audio key={p.id} ref={voice.audio} src={p.voiceUrl || undefined} onPlay={voice.onPlay} onPause={voice.onPause} onEnded={voice.onPause} onError={voice.onError} playsInline preload="none" />
               <VoiceWave playing={playing} />
               <div style={{ display: "flex", justifyContent: "center", margin: "12px 0" }}>
-                <motion.button whileTap={{ scale: 0.9 }} onClick={() => setPlaying(!playing)}
+                <motion.button whileTap={{ scale: 0.9 }} aria-label={playing ? "Mettre en pause" : "Écouter la présentation"} disabled={!p.voiceUrl} onClick={voice.toggle}
                   style={{ width: 64, height: 64, borderRadius: "50%", border: "none", background: `linear-gradient(135deg,${T.ac},${T.acD})`, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 4px 24px ${T.acGlow}` }}>
                   {playing ? <Pause size={28} color="#fff" /> : <Play size={28} color="#fff" style={{ marginLeft: 3 }} />}
                 </motion.button>
               </div>
+              <p role="status" style={{ color: T.txM, textAlign: "center", fontSize: 12 }}>{!p.voiceUrl ? "Pas encore de présentation vocale" : voice.error || (p.voiceDuration ? `${p.voiceDuration}s` : "Écouter sa voix")}</p>
               <p style={{ textAlign: "center", color: T.txM, fontSize: 14, fontStyle: "italic", lineHeight: 1.6 }}>"{p.bio}"</p>
             </Glass>
 

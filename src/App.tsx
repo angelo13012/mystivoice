@@ -6,6 +6,7 @@ import { useAuth } from "./hooks/useAuth";
 import { Splash } from "./screens/Splash";
 import { Auth } from "./screens/Auth";
 import { Onboarding } from "./screens/Onboarding";
+import type { VoiceRecording } from "./components/ui/VoiceRecorder";
 import { Discovery } from "./screens/Discovery";
 import { MatchPopup } from "./screens/MatchPopup";
 import { Matches } from "./screens/Matches";
@@ -16,7 +17,7 @@ import { WhoLiked } from "./screens/WhoLiked";
 import { likeUser, passUser, listenMatches, sendMessage, listenMessages, getWhoLikedMe } from "./services/matchingService";
 
 export default function App() {
-  const { userData, loading, signup, login, logout, updateProfile, uploadPhoto, deletePhoto } = useAuth();
+  const { userData, loading, signup, login, logout, updateProfile, uploadVoice, uploadPhoto, deletePhoto } = useAuth();
   const [scr, setScr] = useState("splash");
   const [authMode, setAM] = useState("signup");
   const [tempUser, setTempUser] = useState<any>(null);
@@ -112,8 +113,10 @@ export default function App() {
     }
   };
 
-  const handleOnboardDone = async (data: any) => {
+  const handleOnboardDone = async (data: any, voice: VoiceRecording) => {
+    const voiceFields = await uploadVoice(voice.blob, voice.seconds);
     await updateProfile({
+      ...voiceFields,
       gender: data.gender,
       intention: data.intention,
       passions: data.passions,

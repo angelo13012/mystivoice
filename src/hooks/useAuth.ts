@@ -67,9 +67,22 @@ export function useAuth() {
   };
 
   const updateProfile = async (data: any) => {
-    if (!firebaseUser) return;
-    await setDoc(doc(db, "users", firebaseUser.uid), data, { merge: true });
+    const current = auth.currentUser;
+    if (!current) throw new Error("Non connecté");
+    await setDoc(doc(db, "users", current.uid), data, { merge: true });
     setUserData((prev: any) => ({ ...prev, ...data }));
+  };
+
+  const uploadVoice = async (blob: Blob, seconds: number): Promise<{ voiceUrl: string; voiceDuration: number; voicePath: string }> => {
+    const current = auth.currentUser;
+    if (!current || !blob.size || !blob.type.startsWith("audio/") || seconds < 1 || seconds > 30) throw new Error("Présentation invalide");
+    if (blob.size > 5 * 1024 * 1024) throw new Error("Présentation trop volumineuse");
+    const extension = blob.type.includes("mp4") ? "m4a" : blob.type.includes("ogg") ? "ogg" : "webm";
+    const voicePath = `users/${current.uid}/voice_intro.${extension}`;
+    const storageRef = ref(storage, voicePath);
+    await uploadBytes(storageRef, blob, { contentType: blob.type });
+    const voiceUrl = await getDownloadURL(storageRef);
+    return { voiceUrl, voiceDuration: seconds, voicePath };
   };
 
   const uploadPhoto = async (file: File, index: number): Promise<string> => {
@@ -95,5 +108,5 @@ export function useAuth() {
     await updateProfile({ photos: currentPhotos });
   };
 
-  return { firebaseUser, userData, loading, signup, login, logout, updateProfile, uploadPhoto, deletePhoto };
+  return { firebaseUser, userData, loading, signup, login, logout, updateProfile, uploadVoice, uploadPhoto, deletePhoto };
 }
