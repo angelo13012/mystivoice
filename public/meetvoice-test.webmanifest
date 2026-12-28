@@ -1,0 +1,17 @@
+{
+  "id": "/meetvoice-test",
+  "name": "MeetVoice Test",
+  "short_name": "MeetVoice Test",
+  "description": "Aperçu de développement de MeetVoice, sans données réelles.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100d1b",
+  "theme_color": "#211630",
+  "icons": [
+    {"src":"/meetvoice-test-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/meetvoice-test-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
