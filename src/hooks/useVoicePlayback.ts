@@ -1,22 +1,35 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
+type State = { source?: string; playing: boolean; error: string };
 export function useVoicePlayback(src?: string) {
-  const audio = useRef<HTMLAudioElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [error, setError] = useState("");
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [state, setState] = useState<State>({ playing: false, error: "" });
+  const registerAudio = useCallback((node: HTMLAudioElement | null) => {
+    if (audio.current !== node) audio.current?.pause();
+    audio.current = node;
+  }, []);
+  const playing = state.source === src && state.playing;
+  const error = state.source === src ? state.error : "";
   useEffect(() => {
     const item = audio.current;
-    setPlaying(false); setError("");
     return () => { item?.pause(); };
   }, [src]);
-  const stop = () => { audio.current?.pause(); setPlaying(false); };
+  const stop = () => {
+    audio.current?.pause();
+    setState({ source: src, playing: false, error: "" });
+  };
   const toggle = async () => {
     const item = audio.current;
     if (!item || !src) return;
     if (!item.paused) { item.pause(); return; }
-    setError("");
+    setState({ source: src, playing: false, error: "" });
     try { await item.play(); }
-    catch { setPlaying(false); setError("Cette présentation ne peut pas être lue pour le moment."); }
+    catch { setState({ source: src, playing: false, error: "Cette présentation ne peut pas être lue pour le moment." }); }
   };
-  return { audio, playing, error, toggle, stop, onPlay: () => setPlaying(true), onPause: () => setPlaying(false), onError: () => { setPlaying(false); setError("Audio indisponible."); } };
+  return {
+    registerAudio, playing, error, toggle, stop,
+    onPlay: () => setState({ source: src, playing: true, error: "" }),
+    onPause: () => setState(prev => ({ source: src, playing: false, error: prev.source === src ? prev.error : "" })),
+    onError: () => setState({ source: src, playing: false, error: "Audio indisponible." }),
+  };
 }

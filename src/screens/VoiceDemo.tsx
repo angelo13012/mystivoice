@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AudioLines, ArrowRight, Check, ChevronRight, Crown, Heart, Lock, MapPin, MessageCircle, Mic, Play, Pause, ShieldCheck, Sparkles, X } from "lucide-react";
 import { VoiceRecorder } from "../components/ui/VoiceRecorder";
@@ -23,9 +23,15 @@ export default function VoiceDemo() {
   const [consent,setConsent] = useState(true);
   const [count,setCount] = useState(0);
   const [toast,setToast] = useState("");
-  useEffect(() => { if (!rec) { setSrc(""); return; } const url = URL.createObjectURL(rec.blob); setSrc(url); return () => URL.revokeObjectURL(url); }, [rec]);
-  const voice = useVoicePlayback(src);
-  const switchView = (n:View) => { voice.stop(); setView(n); setToast(""); window.scrollTo({top:0}); };
+  const urlRef = useRef("");
+  useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); }, []);
+  const changeRecording = (value: VoiceRecording | null) => {
+    if (urlRef.current) URL.revokeObjectURL(urlRef.current);
+    const url = value ? URL.createObjectURL(value.blob) : "";
+    urlRef.current = url; setSrc(url); setRec(value);
+  };
+  const { registerAudio, playing, error, toggle, stop, onPlay, onPause, onError } = useVoicePlayback(src);
+  const switchView = (n:View) => { stop(); setView(n); setToast(""); window.scrollTo({top:0}); };
   const reveal = matched && consent && (premium || count>=20);
   const blurred = matched;
   const pulse = [12,22,32,15,37,44,22,50,29,39,14,26,46,19,30,12,42,27,17,34,11];
@@ -44,17 +50,17 @@ export default function VoiceDemo() {
               <div className="mv-person"><h2>Lina, 26 ans</h2><p><MapPin size={14}/> Marseille · Relation sérieuse</p></div>
               <div className="mv-tags"><span>Voyage</span><span>Musique</span><span>Cuisine</span></div>
               <p className="mv-quote">« J’aime les conversations qui font oublier l’heure. »</p>
-              <audio ref={voice.audio} src={src||undefined} onPlay={voice.onPlay} onPause={voice.onPause} onEnded={voice.onPause} onError={voice.onError} playsInline preload="none"/>
-              <div className="mv-player"><button className="mv-play" aria-label={voice.playing?"Mettre en pause":"Écouter la présentation"} onClick={()=>rec?void voice.toggle():switchView("voice")}>{voice.playing?<Pause size={21}/>:<Play size={21} fill="currentColor"/>}</button><div className={"mv-bars "+(voice.playing?"playing":"")}>{pulse.map((h,i)=><i key={i} style={{height:h,animationDelay:`${i*35}ms`}}/>)}</div><span>{rec?`0:${String(rec.seconds).padStart(2,"0")}`:"Démo"}</span></div>
-              <p className="mv-caption">{voice.error || (rec?"Écoute votre enregistrement local de test.":"Enregistre ta voix pour tester le lecteur.")}</p>
-              <div className="mv-actions"><button className="mv-pass" aria-label="Passer ce profil" onClick={()=>{setToast("Aucun autre profil dans cette démo.");voice.stop()}}><X size={25}/></button><button className="mv-like" onClick={()=>{setMatched(true);setCount(0);switchView("matches")}}><Heart size={20} fill="currentColor"/> Simuler un match</button></div>
+              <audio ref={registerAudio} src={src||undefined} onPlay={onPlay} onPause={onPause} onEnded={onPause} onError={onError} playsInline preload="none"/>
+              <div className="mv-player"><button className="mv-play" aria-label={playing?"Mettre en pause":"Écouter la présentation"} onClick={()=>rec?void toggle():switchView("voice")}>{playing?<Pause size={21}/>:<Play size={21} fill="currentColor"/>}</button><div className={"mv-bars "+(playing?"playing":"")}>{pulse.map((h,i)=><i key={i} style={{height:h,animationDelay:`${i*35}ms`}}/>)}</div><span>{rec?`0:${String(rec.seconds).padStart(2,"0")}`:"Démo"}</span></div>
+              <p className="mv-caption">{error || (rec?"Écoute votre enregistrement local de test.":"Enregistre ta voix pour tester le lecteur.")}</p>
+              <div className="mv-actions"><button className="mv-pass" aria-label="Passer ce profil" onClick={()=>{setToast("Aucun autre profil dans cette démo.");stop()}}><X size={25}/></button><button className="mv-like" onClick={()=>{setMatched(true);setCount(0);switchView("matches")}}><Heart size={20} fill="currentColor"/> Simuler un match</button></div>
             </div>
             {toast&&<p className="mv-caption" role="status">{toast}</p>}
           </>}
           {view==="voice" && <>
             <div className="mv-kicker"><span className="mv-dot"/> LE PREMIER PAS</div><h1>Ta voix,<br/><em>ta personnalité.</em></h1>
             <p className="mv-intro">Présente-toi en 30 secondes. Rien n'est envoyé à la base réelle.</p>
-            <VoiceRecorder value={rec} onChange={setRec}/>
+            <VoiceRecorder value={rec} onChange={changeRecording}/>
             <button type="button" className="mv-primary" disabled={!rec} onClick={()=>switchView("discover")}>Tester ma présentation <ArrowRight size={19}/></button>
             <div className="mv-privacy"><ShieldCheck size={18}/><span>Enregistrement local, effacé lors du rechargement. Pas de compte nécessaire.</span></div>
           </>}
