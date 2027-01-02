@@ -69,13 +69,11 @@ async function device(email, name) {
   await page.getByRole("heading", { name: "Ton profil" }).waitFor();
   await page.getByLabel("Prénom", { exact: true }).fill(name);
   await page.getByLabel("Date de naissance").fill("1999-05-07");
-  await page
-    .getByLabel("Photo", { exact: true })
-    .setInputFiles({
-      name: "portrait-test.png",
-      mimeType: "image/png",
-      buffer: photo,
-    });
+  await page.getByLabel("Photo", { exact: true }).setInputFiles({
+    name: "portrait-test.png",
+    mimeType: "image/png",
+    buffer: photo,
+  });
   await page.getByRole("button", { name: "Enregistrer ma voix" }).click();
   await page.getByText("Enregistrement…", { exact: false }).waitFor();
   await page.waitForTimeout(16200);
@@ -91,15 +89,24 @@ try {
     device("pilot-b@example.test", "Benoit pilote"),
   ]);
   console.log("PILOT_BROWSER_ACCOUNTS_AND_MEDIA_OK");
-  for (const d of [a, b]) {
-    const refresh = d.page.getByRole("button", {
-      name: "Actualiser",
-      exact: true,
+  for (const [d, partner] of [
+    [a, b],
+    [b, a],
+  ]) {
+    const heading = d.page.getByRole("heading", {
+      name: new RegExp(partner.name),
     });
-    if (await refresh.isVisible()) await refresh.click();
+    try {
+      await heading.waitFor({ timeout: 2000 });
+    } catch {
+      const refresh = d.page.getByRole("button", {
+        name: "Actualiser",
+        exact: true,
+      });
+      await refresh.click({ timeout: 3000 }).catch(() => {});
+      await heading.waitFor();
+    }
   }
-  await a.page.getByRole("heading", { name: /Benoit pilote/ }).waitFor();
-  await b.page.getByRole("heading", { name: /Alice pilote/ }).waitFor();
   await a.page.getByRole("button", { name: "Aimer" }).click();
   await b.page.getByRole("button", { name: "Aimer" }).click();
   await a.page.getByRole("button", { name: "Connexions", exact: true }).click();

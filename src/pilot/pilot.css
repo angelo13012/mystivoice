@@ -251,3 +251,218 @@
   width: 100%;
   margin-top: 8px;
 }
+
+/* Dedicated, full-screen private audio call experience. */
+.pilot-incoming {
+  width: 100%;
+  margin: 0 0 14px;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #865fc7;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #34214f, #1d1730);
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 0 22px #8b5cf62b;
+}
+.pilot-incoming span {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+}
+.pilot-incoming small {
+  color: #d9b8ff;
+}
+.pilot-incoming b {
+  font-size: 13px;
+  color: #edcfff;
+}
+.pilot-call-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #4b235d 0%,
+    #20132f 35%,
+    #090811 74%
+  );
+  display: flex;
+  justify-content: center;
+  overflow: auto;
+  padding: calc(env(safe-area-inset-top) + 32px) 20px
+    calc(env(safe-area-inset-bottom) + 25px);
+}
+.pilot-call-card {
+  width: min(100%, 440px);
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin: auto 0;
+  color: #f8f2ff;
+}
+.pilot-call-close {
+  position: absolute;
+  top: -35px;
+  right: 0;
+  border: 1px solid #ffffff25;
+  background: #fff1;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.pilot-call-kicker {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #d8b8ff;
+  font-weight: 800;
+}
+.pilot-call-orb {
+  width: 160px;
+  height: 160px;
+  margin: 26px 0 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #e8c5ff;
+  background: radial-gradient(
+    circle,
+    #b36bff,
+    #743dc5 49%,
+    #3a1d66 67%,
+    #150e2a 74%
+  );
+  box-shadow:
+    0 0 0 14px #b077ff17,
+    0 0 0 28px #bb7aff0b,
+    0 0 65px #b34eff54;
+}
+.pilot-call-orb.connected {
+  animation: pilot-call-pulse 2.8s ease-in-out infinite;
+}
+@keyframes pilot-call-pulse {
+  50% {
+    box-shadow:
+      0 0 0 22px #b077ff20,
+      0 0 0 40px #bb7aff09,
+      0 0 65px #d94ca85c;
+  }
+}
+.pilot-call-card h1 {
+  font-size: 38px;
+  letter-spacing: -1.6px;
+  margin: 5px 0 0;
+}
+.pilot-call-status {
+  font-size: 15px;
+  color: #ead8ff;
+  margin: 0;
+}
+.pilot-call-clock {
+  font: 800 44px/1 system-ui;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 1px;
+  background: linear-gradient(100deg, #d9bcff, #f093c6);
+  background-clip: text;
+  color: transparent;
+}
+.pilot-call-sub {
+  font-size: 12px;
+  color: #ad9abe;
+  line-height: 1.55;
+  margin: 0;
+}
+.pilot-call-card audio {
+  display: none;
+}
+.pilot-call-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px 0 4px;
+  flex-wrap: wrap;
+}
+.pilot-call-controls button,
+.pilot-call-primary,
+.pilot-call-decline,
+.pilot-call-enable,
+.pilot-call-safety button {
+  color: #fff;
+  background: #38284f;
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  min-height: 48px;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.pilot-call-controls button {
+  width: 88px;
+  min-height: 78px;
+  flex-direction: column;
+  font-size: 12px;
+}
+.pilot-call-controls .hangup,
+.pilot-call-decline {
+  background: linear-gradient(120deg, #9a3656, #c25170);
+  border-color: #f38ca04a;
+}
+.pilot-call-primary {
+  width: 100%;
+  background: linear-gradient(120deg, #7c4cff, #c74d9b);
+  border: 0;
+}
+.pilot-call-decline {
+  width: 100%;
+}
+.pilot-call-actions {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+}
+.pilot-call-enable {
+  background: none;
+  border: 0;
+  color: #ccb0ed;
+  font-size: 13px;
+  min-height: 35px;
+}
+.pilot-call-error {
+  color: #ffb5cc;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.pilot-call-safety {
+  background: #1d132b;
+  padding: 12px;
+  border-radius: 16px;
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+}
+.pilot-call-safety label {
+  display: grid;
+  gap: 5px;
+}
+.pilot-call-safety textarea {
+  width: 100%;
+  background: #130d20;
+  color: white;
+  border: 1px solid #674b83;
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 62px;
+}

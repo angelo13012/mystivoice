@@ -4,6 +4,7 @@ import { FieldPath, FieldValue } from "firebase-admin/firestore";
 import { db, auth, bucket, identity, fail, allowed } from "./firebase.mjs";
 import { savePhoto, saveAudio, mediaResponse } from "./media.mjs";
 import { adult, normalizedText, revealProgress } from "./progression.mjs";
+import { callAction, incomingCall, revokeCall } from "./calls.mjs";
 const users = db.collection("pilotUsers"),
   relations = db.collection("pilotRelations");
 const key = (a, b) => [a, b].sort().join("~");
@@ -145,10 +146,18 @@ async function deleteAccount(uid) {
   await users.doc(uid).set({ ready: false }, { merge: true });
   const refs = await relations.where("users", "array-contains", uid).get();
   for (const s of refs.docs) {
-    await s.ref.set(
-      { blocked: true, closed: true, accepted: {} },
-      { merge: true },
-    );
+    await db.runTransaction(async (tx) => {
+      const current = (await tx.get(s.ref)).data();
+      if (current) {
+        await revokeCall(tx, current, "deleted");
+        tx.set(s.ref, {
+          ...current,
+          blocked: true,
+          closed: true,
+          accepted: {},
+        });
+      }
+    });
     await db.recursiveDelete(s.ref);
     await bucket.deleteFiles({ prefix: `messages/${s.id}/` });
   }
@@ -334,6 +343,31 @@ const server = http.createServer(async (req, res) => {
       }
       return output(res, { matches });
     }
+    if (path === "/calls/incoming" && method === "GET")
+      return output(res, { call: await incomingCall(uid) });
+    const callRoute = path.match(
+      /^\/people\/([A-Za-z0-9_-]+)\/call(?:\/(start|accept|decline|offer|answer|heartbeat|end))?$/,
+    );
+    if (callRoute) {
+      const [, other, command] = callRoute;
+      if (method === "GET" && !command)
+        return output(
+          res,
+          await transactRelation(uid, other, (tx, ref, r) =>
+            callAction(tx, ref, r, uid, other, "read"),
+          ),
+        );
+      if (method === "POST" && command) {
+        const payload = await json(req);
+        return output(
+          res,
+          await transactRelation(uid, other, (tx, ref, r) =>
+            callAction(tx, ref, r, uid, other, command, payload),
+          ),
+        );
+      }
+      fail(405, "Méthode non autorisée.");
+    }
     const route = path.match(
       /^\/people\/([A-Za-z0-9_-]+)\/(photo|voice|like|pass|messages|message-audio|consent|block|report|close|typing|read)(?:\/([A-Za-z0-9_-]+))?$/,
     );
@@ -378,7 +412,8 @@ const server = http.createServer(async (req, res) => {
     )
       return output(
         res,
-        await transactRelation(uid, other, (tx, ref, r) => {
+        await transactRelation(uid, other, async (tx, ref, r) => {
+          await revokeCall(tx, r, "blocked");
           r.blocked = action === "block";
           r.closed = true;
           r.accepted = {};
@@ -391,15 +426,13 @@ const server = http.createServer(async (req, res) => {
       const b = await json(req);
       const reason = str(b.reason, 500);
       if (!reason) fail(400, "Motif requis.");
-      await db
-        .collection("pilotReports")
-        .add({
-          from: uid,
-          to: other,
-          reason,
-          createdAt: Date.now(),
-          state: "pending",
-        });
+      await db.collection("pilotReports").add({
+        from: uid,
+        to: other,
+        reason,
+        createdAt: Date.now(),
+        state: "pending",
+      });
       return output(res, { ok: true });
     }
     if (action === "consent" && method === "POST") {

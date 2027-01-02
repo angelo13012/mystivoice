@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Heart, Send, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Heart, Send, ShieldCheck, Phone } from "lucide-react";
 import { request, personPath } from "./api";
 import type { ChatData } from "./api";
 import { SecureMedia } from "./Media";
@@ -9,10 +9,12 @@ export function Chat({
   uid,
   other,
   back,
+  onCall,
 }: {
   uid: string;
   other: string;
   back: () => void;
+  onCall: (name: string) => void;
 }) {
   const [data, setData] = useState<ChatData | null>(null),
     [text, setText] = useState(""),
@@ -110,8 +112,18 @@ export function Chat({
             <div>
               <h2>{data.profile.name}</h2>
               <small>{data.progress.messages} messages réciproques</small>
+              <small>
+                {Math.floor(data.progress.seconds / 60)} min{" "}
+                {data.progress.seconds % 60} s d’appel
+              </small>
             </div>
           </div>
+          <button
+            className="pilot-primary"
+            onClick={() => onCall(data.profile.name)}
+          >
+            <Phone size={18} /> Appel vocal
+          </button>
           <div className="pilot-progress">
             <i
               style={{ width: Math.round(data.progress.fraction * 100) + "%" }}
@@ -122,7 +134,7 @@ export function Chat({
               ? "Vos sourires se sont dévoilés."
               : data.progress.eligible
                 ? "Votre accord mutuel est nécessaire."
-                : `${data.progress.remaining} messages réciproques restants (sans appels)`}
+                : `${data.progress.remaining} messages équivalents restants (échanges et appels cumulés)`}
           </p>
           {data.progress.eligible && !data.progress.revealed && (
             <button

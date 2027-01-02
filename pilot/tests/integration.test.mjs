@@ -200,6 +200,101 @@ test(
       );
       assert.equal((await call(b, person(a) + "/like", "POST")).matched, true);
       await call(c, person(b) + "/messages", "GET", undefined, 403);
+      // Third account cannot call or obtain the matched pair's SDP. No arbitrary duration.
+      const ab = person(b) + "/call",
+        ba = person(a) + "/call";
+      await call(c, person(b) + "/call/start", "POST", {}, 403);
+      await call(c, person(a) + "/call", "GET", undefined, 403);
+      let ring = await call(a, ab + "/start", "POST", {});
+      assert.equal(ring.status, "ringing");
+      assert.equal(ring.offer, null);
+      assert.equal((await call(b, "/calls/incoming")).call.id, ring.id);
+      await call(a, ab + "/accept", "POST", { id: ring.id }, 403);
+      await call(
+        a,
+        ab + "/heartbeat",
+        "POST",
+        { id: ring.id, connected: true, seconds: 900 },
+        409,
+      );
+      const refused = await call(b, ba + "/decline", "POST", { id: ring.id });
+      assert.equal(refused.status, "ended");
+      assert.equal(refused.creditedSeconds, 0);
+      assert.equal((await call(a, "/calls/incoming")).call, null);
+      // A call can be started again after refusal.
+      ring = await call(a, ab + "/start", "POST", {});
+      const accepted = await call(b, ba + "/accept", "POST", { id: ring.id });
+      assert.equal(accepted.status, "connecting");
+      const offer = {
+        type: "offer",
+        sdp: "v=0\r\nm=audio 9 UDP/TLS/RTP/SAVPF 111\r\n",
+      };
+      const answer = { type: "answer", sdp: offer.sdp };
+      await call(
+        b,
+        ba + "/offer",
+        "POST",
+        { id: ring.id, description: offer },
+        403,
+      );
+      await call(
+        a,
+        ab + "/offer",
+        "POST",
+        {
+          id: ring.id,
+          description: { ...offer, sdp: offer.sdp + "m=video 9 RTP/AVP 1\r\n" },
+        },
+        400,
+      );
+      await call(a, ab + "/offer", "POST", { id: ring.id, description: offer });
+      assert.equal((await call(b, ba)).offer.sdp, offer.sdp);
+      assert.equal((await call(a, ab)).offer, null);
+      await call(b, ba + "/answer", "POST", {
+        id: ring.id,
+        description: answer,
+      });
+      await call(a, ab + "/heartbeat", "POST", {
+        id: ring.id,
+        connected: true,
+        seconds: 999999,
+      });
+      await delay(1100);
+      await call(a, ab + "/heartbeat", "POST", {
+        id: ring.id,
+        connected: true,
+        seconds: 999999,
+      });
+      assert.equal(
+        (await call(a, person(b) + "/messages")).progress.seconds,
+        0,
+      );
+      await call(b, ba + "/heartbeat", "POST", {
+        id: ring.id,
+        connected: true,
+      });
+      await delay(1200);
+      await call(a, ab + "/heartbeat", "POST", {
+        id: ring.id,
+        connected: true,
+      });
+      assert.ok((await call(a, person(b) + "/messages")).progress.seconds >= 1);
+      const ended = await call(b, ba + "/end", "POST", { id: ring.id });
+      assert.equal(ended.status, "ended");
+      assert.equal(ended.offer, null);
+      assert.equal(ended.answer, null);
+      assert.ok(ended.creditedSeconds < 10);
+      await call(a, ab + "/heartbeat", "POST", {
+        id: ring.id,
+        connected: true,
+        seconds: 999999,
+      });
+      assert.equal(
+        (await call(a, person(b) + "/messages")).progress.seconds,
+        ended.creditedSeconds,
+      );
+      console.log("PILOT_CALL_SERVER_OK");
+
       await call(a, person(b) + "/consent", "POST", { accept: true }, 409);
       await call(a, person(b) + "/messages", "POST", {
         text: "Salut bonjour unique initial",
@@ -275,7 +370,38 @@ test(
       await call(a, person(b) + "/report", "POST", {
         reason: "Test du système",
       });
+      // Concurrent calls from the same user are denied; a block revokes signaling and both locks.
+      await call(a, person(c) + "/like", "POST");
+      await call(c, person(a) + "/like", "POST");
+      const activeRing = await call(a, ab + "/start", "POST", {});
+      await call(a, person(c) + "/call/start", "POST", {}, 409);
+      await call(b, ba + "/accept", "POST", { id: activeRing.id });
+      await call(a, ab + "/offer", "POST", {
+        id: activeRing.id,
+        description: offer,
+      });
+      await call(b, ba + "/answer", "POST", {
+        id: activeRing.id,
+        description: answer,
+      });
       await call(b, person(a) + "/block", "POST");
+      await call(a, ab, "GET", undefined, 403);
+      await call(
+        a,
+        ab + "/heartbeat",
+        "POST",
+        { id: activeRing.id, connected: true },
+        403,
+      );
+      const closed = (
+        await db.doc("pilotRelations/" + [a.id, b.id].sort().join("~")).get()
+      ).data().call;
+      assert.equal(closed.status, "ended");
+      assert.equal(closed.offer, undefined);
+      assert.equal((await call(a, "/calls/incoming")).call, null);
+      const nextRing = await call(a, person(c) + "/call/start", "POST", {});
+      await call(c, person(a) + "/call/decline", "POST", { id: nextRing.id });
+      console.log("PILOT_CALL_BLOCK_AND_LOCK_OK");
       await call(a, person(b) + "/photo", "GET", undefined, 403);
       await call(a, person(b) + "/messages", "GET", undefined, 403);
       await call(
@@ -285,7 +411,10 @@ test(
         undefined,
         403,
       );
-      assert.equal((await call(a, "/matches")).matches.length, 0);
+      assert.equal(
+        (await call(a, "/matches")).matches.some((x) => x.profile.id === b.id),
+        false,
+      );
       await call(b, "/me", "DELETE");
       await call(b, "/me", "GET", undefined, 401);
       assert.equal((await db.doc("pilotUsers/" + b.id).get()).exists, false);

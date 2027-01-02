@@ -53,6 +53,7 @@ export async function request<T>(
   path: string,
   method = "GET",
   data?: unknown,
+  signal?: AbortSignal,
 ): Promise<T> {
   const token = await pilotAuth.currentUser?.getIdToken();
   const binary = data instanceof Blob;
@@ -66,6 +67,7 @@ export async function request<T>(
     },
     body: data ? (binary ? data : JSON.stringify(data)) : undefined,
     cache: "no-store",
+    signal,
   });
   if (!response.ok) {
     const error = await response

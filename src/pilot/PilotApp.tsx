@@ -15,6 +15,10 @@ import { Account } from "./Account";
 import { Discover } from "./Discover";
 import { Chat } from "./Chat";
 import { Profile } from "./Profile";
+import { CallPanel } from "./CallPanel";
+import type { CallTarget } from "./CallPanel";
+import { incomingCall } from "./callApi";
+import type { IncomingCall } from "./callApi";
 import "../screens/MeetVoiceV5.css";
 import "./pilot.css";
 export default function PilotApp() {
@@ -28,7 +32,9 @@ export default function PilotApp() {
     [matches, setMatches] = useState<Match[]>([]),
     [status, setStatus] = useState(""),
     [confirm, setConfirm] = useState(false),
-    [revision, setRevision] = useState(0);
+    [revision, setRevision] = useState(0),
+    [callTarget, setCallTarget] = useState<CallTarget | null>(null),
+    [incoming, setIncoming] = useState<IncomingCall | null>(null);
   useEffect(
     () =>
       onAuthStateChanged(pilotAuth, (u) => {
@@ -39,6 +45,8 @@ export default function PilotApp() {
         setReady(false);
         setOther("");
         setMatches([]);
+        setCallTarget(null);
+        setIncoming(null);
         setRevision((n) => n + 1);
       }),
     [],
@@ -77,6 +85,29 @@ export default function PilotApp() {
       clearInterval(t);
     };
   }, [me?.ready, tab, other]);
+  useEffect(() => {
+    if (!me?.ready || !user || callTarget) return;
+    let mounted = true,
+      pending = false;
+    const check = async () => {
+      if (pending) return;
+      pending = true;
+      try {
+        const result = await incomingCall();
+        if (mounted) setIncoming(result.call);
+      } catch {
+        if (mounted) setIncoming(null);
+      } finally {
+        pending = false;
+      }
+    };
+    void check();
+    const timer = setInterval(() => void check(), 2500);
+    return () => {
+      mounted = false;
+      clearInterval(timer);
+    };
+  }, [me?.ready, user, callTarget]);
   const nav = (next: string) => {
     setOther("");
     setStatus("");
@@ -103,6 +134,30 @@ export default function PilotApp() {
           Environnement réel à plusieurs comptes, isolé dans les émulateurs.
           Aucune inscription publique, aucun profil fictif.
         </aside>
+        {incoming && !callTarget && user && me?.ready && (
+          <button
+            className="pilot-incoming"
+            onClick={() => {
+              setCallTarget({
+                other: incoming.other,
+                name: incoming.name,
+                incoming: incoming.to === user.uid,
+              });
+              setIncoming(null);
+            }}
+          >
+            <AudioLines />
+            <span>
+              <strong>{incoming.name}</strong>
+              <small>
+                {incoming.status === "ringing" && incoming.to === user.uid
+                  ? "Appel vocal entrant"
+                  : "Appel en cours"}
+              </small>
+            </span>
+            <b>Ouvrir</b>
+          </button>
+        )}
         {!checked ? (
           <p>Chargement…</p>
         ) : !user || !verified ? (
@@ -146,10 +201,11 @@ export default function PilotApp() {
           </>
         ) : other ? (
           <Chat
-            key={other}
+            key={"chat:" + other}
             uid={user.uid}
             other={other}
             back={() => setOther("")}
+            onCall={(name) => setCallTarget({ other, name })}
           />
         ) : tab === "discover" ? (
           <Discover onMatch={() => nav("matches")} />
@@ -170,8 +226,9 @@ export default function PilotApp() {
           <section className="pilot-card">
             <h1>Blind Call</h1>
             <p>
-              Les vrais appels sont à développer. Aucun appel n’est simulé dans
-              ce pilote.
+              Les appels privés sont disponibles depuis tes connexions. Les
+              rendez-vous Blind Call entre nouveaux profils restent à
+              développer.
             </p>
             <button onClick={() => nav("matches")}>
               Retour aux connexions
@@ -179,6 +236,14 @@ export default function PilotApp() {
           </section>
         )}
         {status && <p role="alert">{status}</p>}
+        {callTarget && user && me?.ready && (
+          <CallPanel
+            key={"call:" + callTarget.other}
+            uid={user.uid}
+            target={callTarget}
+            close={() => setCallTarget(null)}
+          />
+        )}
         {me?.ready && (
           <nav className="pilot-nav">
             {[
