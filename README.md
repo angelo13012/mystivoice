@@ -77,3 +77,7 @@ Le prototype local utilise 20 profils adultes fictifs, des portraits synthétiqu
 Les données, consentements, stats, choix, appels, abonnement et notifications sont des simulations locales uniquement. Un original de portrait fictif est livré côté navigateur pour la démo : avant une vraie mise en production, il faut protéger les originaux en stockage privé serveur, vérifier âge/identité, appliquer les règles d'accès et consentements côté serveur, mettre en place modération et signalements, appels et notifications réels, politiques RGPD, paiement et contrôle d'administration. Aucun service ni paiement réel n'est activé. Le code historique Firebase reste dans le projet ; ne pas activer `VITE_ENABLE_LIVE_FIREBASE` avant revue indépendante de ces règles.
 
 Les fichiers `.mvpack` contiennent les médias de démo synthétiques compressés (format documenté dans `scripts/unpack-demo-assets.mjs`). `npm run build` et `npm run dev` les reconstituent dans `public`, sans réseau ni API. Ce format évite 174 fichiers binaires séparés sur GitHub.
+
+## Pilote privé multi-utilisateur (branche distincte)
+
+Voir [pilot/README.md](pilot/README.md). Le pilote utilise uniquement les émulateurs Firebase locaux, sans toucher à la démo V5 ni activer l'ancien client Firebase sur le serveur de production.

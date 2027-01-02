@@ -12,5 +12,6 @@ export default defineConfig({
       }
     },
   ],
+  server: { host: "127.0.0.1", proxy: { "/pilot-api": "http://127.0.0.1:8787" } },
   define: { __MEETVOICE_VERSION__: JSON.stringify(version) },
 })

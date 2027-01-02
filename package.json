@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "prebuild": "node scripts/unpack-demo-assets.mjs",
-    "predev": "node scripts/unpack-demo-assets.mjs"
+    "predev": "node scripts/unpack-demo-assets.mjs",
+    "pilot:api": "node pilot/server/index.mjs",
+    "pilot:emulators": "firebase emulators:start --project demo-meetvoice-pilot --config pilot/firebase.json --only auth,firestore,storage",
+    "pilot:test": "node --test pilot/tests/*.test.mjs"
   },
   "dependencies": {
     "firebase": "^12.11.0",
@@ -20,6 +23,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "@sparticuz/chromium": "^158.0.1",
     "@types/node": "^24.12.2",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
@@ -28,8 +33,12 @@
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
+    "firebase-admin": "^14.7.0",
+    "firebase-tools": "^14.27.0",
     "globals": "^17.4.0",
+    "playwright": "^1.66.1",
     "postcss": "^8.5.9",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.19",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.58.0",

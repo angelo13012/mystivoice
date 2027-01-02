@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Pilot-local data and credentials
+pilot/.emulator-data/
+.firebase/
+.env*
+!.env.example
+firebase-debug.log
+firestore-debug.log
+storage-debug.log
