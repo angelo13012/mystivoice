@@ -71,3 +71,9 @@ export default defineConfig([
   },
 ])
 ```
+
+## MeetVoice V5 — aperçu privé
+Le prototype local utilise 20 profils adultes fictifs, des portraits synthétiques et des voix de démonstration. Les 18 nouvelles voix sont générées hors ligne avec Piper, modèle français MLS (125 locuteurs), entraîné sur Multilingual LibriSpeech, [OpenSLR 94](https://openslr.org/94/), données sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Les voix ne représentent pas les personnes des portraits. Attribution et scripts/messages des voix : `scripts/voice-sources.json`. Les autres deux profils conservent leurs sons historiques. Les portraits sont fictifs générés pour cette démo.
+Les données, consentements, stats, choix, appels, abonnement et notifications sont des simulations locales uniquement. Un original de portrait fictif est livré côté navigateur pour la démo : avant une vraie mise en production, il faut protéger les originaux en stockage privé serveur, vérifier âge/identité, appliquer les règles d'accès et consentements côté serveur, mettre en place modération et signalements, appels et notifications réels, politiques RGPD, paiement et contrôle d'administration. Aucun service ni paiement réel n'est activé. Le code historique Firebase reste dans le projet ; ne pas activer `VITE_ENABLE_LIVE_FIREBASE` avant revue indépendante de ces règles.
+
+Les fichiers `.mvpack` contiennent les médias de démo synthétiques compressés (format documenté dans `scripts/unpack-demo-assets.mjs`). `npm run build` et `npm run dev` les reconstituent dans `public`, sans réseau ni API. Ce format évite 174 fichiers binaires séparés sur GitHub.

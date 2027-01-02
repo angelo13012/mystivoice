@@ -1,0 +1,443 @@
+{
+  "model": "rhasspy/piper-voices fr_FR-mls-medium",
+  "dataset": "Multilingual LibriSpeech French, CC BY 4.0",
+  "source": "https://openslr.org/94/",
+  "profiles": [
+    {
+      "id": "ines",
+      "name": "Inès",
+      "age": 26,
+      "city": "Marseille",
+      "distance": 7,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Cuisine",
+        "Mer",
+        "Voyages"
+      ],
+      "quote": "Je connais les meilleures adresses pour manger face à la mer.",
+      "intro": "Salut, moi c'est Inès. J'aime cuisiner pour les gens que j'aime, découvrir les petits restaurants et partir en balade près de la mer. Je cherche quelqu'un de curieux, de drôle et de sincère. Raconte-moi ton dernier voyage.",
+      "replies": [
+        "Mon petit bonheur, c'est un café avec vue sur la mer.",
+        "Je choisirais le Portugal, pour le soleil et la cuisine.",
+        "J'ai envie de revoir quelqu'un quand la conversation devient naturelle."
+      ],
+      "tile": 0,
+      "gender": "f",
+      "compatibility": 84,
+      "speaker": 1,
+      "seconds": 24
+    },
+    {
+      "id": "camille",
+      "name": "Camille",
+      "age": 28,
+      "city": "Aubagne",
+      "distance": 18,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Randonnée",
+        "Cinéma",
+        "Nature"
+      ],
+      "quote": "Une randonnée, un bon film et je suis heureuse.",
+      "intro": "Coucou, je m'appelle Camille. Je suis passionnée de randonnée, de cinéma et de nature. Le dimanche, je préfère partir explorer un sentier plutôt que rester devant un écran. J'aime les gens qui ne se prennent pas trop au sérieux. Et toi, tu fais quoi pour déconnecter ?",
+      "replies": [
+        "Je prends mes chaussures de marche et je pars dans les collines.",
+        "Je rêve d'un voyage en Islande pour les paysages.",
+        "J'aime les gens qui savent rire de leurs petites maladresses."
+      ],
+      "tile": 1,
+      "gender": "f",
+      "compatibility": 82,
+      "speaker": 3,
+      "seconds": 29
+    },
+    {
+      "id": "sarah",
+      "name": "Sarah",
+      "age": 29,
+      "city": "Marseille",
+      "distance": 9,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Art",
+        "Musique",
+        "Voyages"
+      ],
+      "quote": "J'aime les ateliers créatifs et les concerts improvisés.",
+      "intro": "Hello, je suis Sarah. J'ai toujours un carnet dans mon sac pour dessiner. Je passe mes soirées entre concerts, petits musées et discussions avec mes amis. J'aimerais rencontrer quelqu'un avec qui partager des découvertes, sans se précipiter. Quel artiste t'inspire ?",
+      "replies": [
+        "Dessiner au soleil, ça change ma journée.",
+        "Je partirais au Japon pour découvrir les quartiers d'artistes.",
+        "Une personne attentive qui pose de vraies questions me plaît."
+      ],
+      "tile": 2,
+      "gender": "f",
+      "compatibility": 80,
+      "speaker": 9,
+      "seconds": 26
+    },
+    {
+      "id": "lea",
+      "name": "Léa",
+      "age": 25,
+      "city": "Cassis",
+      "distance": 22,
+      "intention": "On verra bien",
+      "tags": [
+        "Plage",
+        "Sport",
+        "Café"
+      ],
+      "quote": "Un café après un bain de mer, c'est imbattable.",
+      "intro": "Salut, moi c'est Léa. J'adore nager, faire du sport et passer du temps avec mes proches. Mon endroit préféré, c'est une terrasse après un bain de mer. Je crois aux rencontres simples, sans jouer de rôle, et je serais ravie de découvrir ce qui te fait sourire.",
+      "replies": [
+        "Nager tôt le matin, quand tout est encore calme.",
+        "Je visiterais les îles grecques, sans hésiter.",
+        "Quelqu'un qui me fait rire dès les premières minutes."
+      ],
+      "tile": 3,
+      "gender": "f",
+      "compatibility": 75,
+      "speaker": 14,
+      "seconds": 22
+    },
+    {
+      "id": "nora",
+      "name": "Nora",
+      "age": 30,
+      "city": "Marseille",
+      "distance": 6,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Lecture",
+        "Cuisine",
+        "Humour"
+      ],
+      "quote": "Les longues discussions sont mon activité préférée.",
+      "intro": "Bonjour, je m'appelle Nora. Je suis une grande lectrice, j'aime les dîners qui durent des heures et les blagues un peu nulles. Je préfère une vraie conversation à une liste d'adjectifs. Je cherche une relation dans laquelle on peut être soi-même. Quel livre t'a marqué ?",
+      "replies": [
+        "Un bon livre et le bruit de la pluie.",
+        "Je voudrais visiter les librairies de Buenos Aires.",
+        "J'aime quelqu'un qui sait écouter sans interrompre."
+      ],
+      "tile": 4,
+      "gender": "f",
+      "compatibility": 85,
+      "speaker": 17,
+      "seconds": 29
+    },
+    {
+      "id": "jade",
+      "name": "Jade",
+      "age": 27,
+      "city": "Aix-en-Provence",
+      "distance": 31,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Livres",
+        "Photo",
+        "Voyages"
+      ],
+      "quote": "Je collectionne des souvenirs, pas des objets.",
+      "intro": "Coucou, c'est Jade. Je prends des photos de tout ce qui me plaît, surtout la lumière du soir. J'adore voyager, lire dans un café et découvrir des lieux où je ne suis jamais allée. J'aimerais rencontrer quelqu'un de bienveillant et spontané, pour construire des souvenirs ensemble.",
+      "replies": [
+        "Je prends une photo du ciel quand les couleurs sont magnifiques.",
+        "Je rêve de visiter Kyoto au printemps.",
+        "Quelqu'un qui propose de découvrir un nouveau lieu avec moi."
+      ],
+      "tile": 5,
+      "gender": "f",
+      "compatibility": 88,
+      "speaker": 22,
+      "seconds": 27
+    },
+    {
+      "id": "emma",
+      "name": "Emma",
+      "age": 25,
+      "city": "Marseille",
+      "distance": 12,
+      "intention": "On verra bien",
+      "tags": [
+        "Danse",
+        "Musique",
+        "Cuisine"
+      ],
+      "quote": "Je danse même quand personne ne regarde.",
+      "intro": "Salut, je suis Emma. On me dit souvent que je danse même en cuisinant. La musique fait partie de mon quotidien, et j'aime essayer de nouvelles recettes, même quand elles sont ratées. Je cherche surtout un échange sincère et un peu de légèreté. Quelle chanson te donne la pêche ?",
+      "replies": [
+        "Une bonne chanson que je n'avais pas entendue depuis longtemps.",
+        "Je partirais à Lisbonne pour danser et manger de bons petits plats.",
+        "J'ai envie de revoir quelqu'un quand on peut rire ensemble."
+      ],
+      "tile": 6,
+      "gender": "f",
+      "compatibility": 77,
+      "speaker": 25,
+      "seconds": 29
+    },
+    {
+      "id": "amina",
+      "name": "Amina",
+      "age": 31,
+      "city": "Allauch",
+      "distance": 15,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Jardinage",
+        "Voyages",
+        "Cuisine"
+      ],
+      "quote": "J'aime prendre le temps de faire pousser les choses.",
+      "intro": "Bonjour, moi c'est Amina. J'aime jardiner, préparer des plats pour mes amis et voyager dès que j'ai un peu de temps. Je suis plutôt calme, mais j'adore les conversations qui partent dans tous les sens. Je cherche quelqu'un qui veut construire quelque chose de vrai.",
+      "replies": [
+        "Voir une plante que j'ai semée fleurir.",
+        "Je rêve de découvrir le Sénégal et ses marchés.",
+        "La gentillesse et la curiosité sont les deux choses que je remarque."
+      ],
+      "tile": 7,
+      "gender": "f",
+      "compatibility": 83,
+      "speaker": 30,
+      "seconds": 15
+    },
+    {
+      "id": "louise",
+      "name": "Louise",
+      "age": 29,
+      "city": "Marseille",
+      "distance": 8,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Mer",
+        "Lecture",
+        "Cinéma"
+      ],
+      "quote": "Le meilleur programme, c'est parfois de ne rien prévoir.",
+      "intro": "Salut, c'est Louise. J'adore les balades sur la corniche, les séances de cinéma et les livres qui me font oublier le temps. Je préfère les petits moments simples aux grandes démonstrations. J'aimerais trouver quelqu'un avec qui rire, discuter et découvrir Marseille autrement.",
+      "replies": [
+        "Marcher sur la corniche au coucher du soleil.",
+        "Je choisirais l'Écosse, pour les paysages et la littérature.",
+        "Je remarque surtout l'attention aux petits détails."
+      ],
+      "tile": 9,
+      "gender": "f",
+      "compatibility": 87,
+      "speaker": 39,
+      "seconds": 17
+    },
+    {
+      "id": "gabriel",
+      "name": "Gabriel",
+      "age": 28,
+      "city": "Marseille",
+      "distance": 10,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Musique",
+        "Cuisine",
+        "Sport"
+      ],
+      "quote": "Je cuisine mieux que je ne chante, heureusement.",
+      "intro": "Salut, moi c'est Gabriel. J'adore cuisiner, jouer un peu de guitare et faire du sport pour me vider la tête. Je suis assez sociable, mais j'apprécie aussi les soirées tranquilles. Je cherche une personne avec qui partager des moments simples et beaucoup de fous rires.",
+      "replies": [
+        "Faire goûter une recette que je viens d'inventer.",
+        "Je voudrais découvrir Mexico et sa gastronomie.",
+        "J'aime les gens qui apprécient autant une soirée calme qu'une sortie."
+      ],
+      "tile": 10,
+      "gender": "m",
+      "compatibility": 81,
+      "speaker": 0,
+      "seconds": 22
+    },
+    {
+      "id": "mathis",
+      "name": "Mathis",
+      "age": 26,
+      "city": "Marseille",
+      "distance": 11,
+      "intention": "On verra bien",
+      "tags": [
+        "Design",
+        "Photo",
+        "Sport"
+      ],
+      "quote": "J'aime regarder les détails que personne ne remarque.",
+      "intro": "Salut, je suis Mathis. Je travaille dans le design et j'adore photographier les rues, surtout quand il y a une belle lumière. Je suis aussi très sportif. Je préfère une rencontre spontanée et naturelle aux discours préparés. Dis-moi, qu'est-ce qui te passionne en ce moment ?",
+      "replies": [
+        "Trouver une belle lumière au détour d'une rue.",
+        "Je visiterais Copenhague pour son design.",
+        "J'aime les personnes qui sont passionnées par quelque chose."
+      ],
+      "tile": 11,
+      "gender": "m",
+      "compatibility": 76,
+      "speaker": 5,
+      "seconds": 29
+    },
+    {
+      "id": "lucas",
+      "name": "Lucas",
+      "age": 29,
+      "city": "Aix-en-Provence",
+      "distance": 32,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Cinéma",
+        "Lecture",
+        "Café"
+      ],
+      "quote": "Je suis toujours partant pour parler d'un film.",
+      "intro": "Bonjour, moi c'est Lucas. J'adore les films, surtout ceux qui restent dans la tête après le générique. J'aime aussi lire et découvrir des cafés indépendants. Mon premier rendez-vous idéal, c'est une conversation tellement intéressante qu'on oublie de regarder l'heure. Et le tien ?",
+      "replies": [
+        "Trouver un film qui me surprend vraiment.",
+        "Je rêve de visiter Montréal pour le cinéma et la culture.",
+        "J'aime entendre quelqu'un défendre un point de vue avec passion."
+      ],
+      "tile": 12,
+      "gender": "m",
+      "compatibility": 80,
+      "speaker": 10,
+      "seconds": 29
+    },
+    {
+      "id": "yassine",
+      "name": "Yassine",
+      "age": 30,
+      "city": "Aubagne",
+      "distance": 20,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Sport",
+        "Voyages",
+        "Humour"
+      ],
+      "quote": "Je suis du genre à transformer le moindre trajet en aventure.",
+      "intro": "Salut, je m'appelle Yassine. Je suis passionné de sport et j'aime partir en voyage avec juste un sac et quelques idées. Mes proches disent que j'ai toujours une blague en réserve. Je cherche quelqu'un qui veut découvrir, apprendre et rire, sans pression.",
+      "replies": [
+        "Un match improvisé avec mes amis.",
+        "Je partirais au Maroc, pour explorer les montagnes.",
+        "J'apprécie quelqu'un qui voit le bon côté des imprévus."
+      ],
+      "tile": 13,
+      "gender": "m",
+      "compatibility": 83,
+      "speaker": 13,
+      "seconds": 27
+    },
+    {
+      "id": "antoine",
+      "name": "Antoine",
+      "age": 32,
+      "city": "Marseille",
+      "distance": 4,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Voile",
+        "Cuisine",
+        "Mer"
+      ],
+      "quote": "Le Vieux-Port au lever du jour, c'est mon coin préféré.",
+      "intro": "Salut, c'est Antoine. J'ai grandi près de la Méditerranée et je passe beaucoup de temps sur l'eau. J'adore cuisiner des produits du marché et prendre le temps de discuter. Je cherche une personne sincère avec qui créer une vraie complicité et profiter des petits moments.",
+      "replies": [
+        "Sortir en mer quand le vent est juste comme il faut.",
+        "J'aimerais découvrir la côte Croate en bateau.",
+        "La simplicité et le respect mutuel me donnent envie de continuer."
+      ],
+      "tile": 14,
+      "gender": "m",
+      "compatibility": 86,
+      "speaker": 16,
+      "seconds": 23
+    },
+    {
+      "id": "julien",
+      "name": "Julien",
+      "age": 28,
+      "city": "Cassis",
+      "distance": 23,
+      "intention": "On verra bien",
+      "tags": [
+        "Musique",
+        "Randonnée",
+        "Cuisine"
+      ],
+      "quote": "Je préfère les aventures aux grandes promesses.",
+      "intro": "Hello, je suis Julien. Je joue de la musique quand j'ai du temps, je fais de la randonnée avec mes amis et je tente régulièrement des recettes nouvelles. J'aime les gens francs et spontanés. Pour moi, une rencontre commence avec une bonne discussion. Quel est ton petit plaisir du quotidien ?",
+      "replies": [
+        "Jouer un morceau que j'ai enfin réussi à apprendre.",
+        "Je voudrais découvrir les montagnes de Slovénie.",
+        "J'aime les gens qui me font découvrir un autre regard."
+      ],
+      "tile": 15,
+      "gender": "m",
+      "compatibility": 74,
+      "speaker": 20,
+      "seconds": 29
+    },
+    {
+      "id": "samir",
+      "name": "Samir",
+      "age": 27,
+      "city": "Marseille",
+      "distance": 14,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Musique",
+        "Art",
+        "Voyages"
+      ],
+      "quote": "Je pourrais parler musique pendant des heures.",
+      "intro": "Salut, moi c'est Samir. La musique et le dessin m'accompagnent tous les jours. J'adore les concerts, les expos et les week-ends à l'improviste. J'aimerais rencontrer quelqu'un avec qui on peut être sincères, même quand on n'est pas d'accord. Qu'est-ce qui t'inspire ?",
+      "replies": [
+        "Découvrir un nouveau morceau qui me donne des frissons.",
+        "Je visiterais La Nouvelle-Orléans pour la musique.",
+        "Quand quelqu'un m'écoute vraiment, ça change tout."
+      ],
+      "tile": 17,
+      "gender": "m",
+      "compatibility": 82,
+      "speaker": 28,
+      "seconds": 24
+    },
+    {
+      "id": "noah",
+      "name": "Noah",
+      "age": 25,
+      "city": "La Ciotat",
+      "distance": 27,
+      "intention": "Relation sérieuse",
+      "tags": [
+        "Lecture",
+        "Nature",
+        "Photo"
+      ],
+      "quote": "Une belle rencontre commence souvent par une question.",
+      "intro": "Salut, je m'appelle Noah. J'aime lire, prendre des photos et passer du temps dans la nature. J'ai un côté assez tranquille, mais je suis curieux de tout. Je voudrais rencontrer quelqu'un qui aime les discussions sincères et les petits voyages. Quel lieu aimerais-tu me faire découvrir ?",
+      "replies": [
+        "Un livre qui m'emmène dans un autre monde.",
+        "Je rêve de voyager en Norvège pour les fjords.",
+        "Quelqu'un qui me pose une question que je n'attendais pas."
+      ],
+      "tile": 18,
+      "gender": "m",
+      "compatibility": 84,
+      "speaker": 32,
+      "seconds": 29
+    }
+  ],
+  "alina": {
+    "id": "lina",
+    "speaker": 37,
+    "intro": "Salut, moi c'est Alina. J'adore voyager, cuisiner et écouter de la musique quand je rentre le soir. Je cherche une relation sérieuse avec quelqu'un de bienveillant et drôle. Je crois qu'une belle conversation peut faire oublier l'heure. Raconte-moi ce qui te fait sourire.",
+    "replies": [
+      "Mon petit bonheur, c'est cuisiner pour les gens que j'aime et partager un repas sans regarder l'heure.",
+      "Je partirais en Asie, peut-être au Japon. J'adore découvrir de nouvelles cultures et goûter des plats différents.",
+      "Je crois que le déclic, c'est quand on peut rire ensemble et parler naturellement, sans avoir à jouer un rôle."
+    ],
+    "seconds": 29
+  }
+}

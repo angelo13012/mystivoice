@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prebuild": "node scripts/unpack-demo-assets.mjs",
+    "predev": "node scripts/unpack-demo-assets.mjs"
   },
   "dependencies": {
     "firebase": "^12.11.0",
